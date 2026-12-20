@@ -16,3 +16,12 @@ repos:
     hooks:
       - id: rstcheck
         exclude: '^\{\{ cookiecutter\.__project_slug \}\}/'
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.4
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        exclude: '^\{\{ cookiecutter\.__project_slug \}\}/'
+      - id: ruff-format
+        exclude: '^\{\{ cookiecutter\.__project_slug \}\}/'
