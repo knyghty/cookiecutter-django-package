@@ -15,7 +15,6 @@ jobs:
       - name: Fetch Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3
-      # Auto-merge cannot be enabled on a PR that is already clean, so merge it directly.
       - name: Enable auto-merge
         env:
           GH_TOKEN: ${{ github.token }}

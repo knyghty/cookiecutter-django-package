@@ -75,7 +75,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  # No single matrix job runs every line, so gate on the combined data.
   coverage:
     runs-on: ubuntu-latest
     needs: [test]
