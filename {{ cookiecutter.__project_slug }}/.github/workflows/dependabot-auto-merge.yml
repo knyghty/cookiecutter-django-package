@@ -14,14 +14,16 @@ jobs:
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v2
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3
+      # Auto-merge cannot be enabled on a PR that is already clean, so merge it directly.
       - name: Enable auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           gh pr merge --squash --auto "$PR_URL" ||
-            echo "::warning::Could not enable auto-merge"
+            gh pr merge --squash "$PR_URL" ||
+            echo "::warning::Could not enable auto-merge or merge directly"
       # Action bumps are usually majors and CI exercises them directly, so
       # approve every update type there; elsewhere majors wait for review.
       - name: Approve

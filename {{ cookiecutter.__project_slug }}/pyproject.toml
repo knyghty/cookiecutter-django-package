@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -10,11 +10,10 @@ classifiers = [
     "Development Status :: 1 - Planning",
     "Environment :: Web Environment",
     "Framework :: Django",
-    "Framework :: Django :: 4.2",
     "Framework :: Django :: 5.2",
     "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
@@ -25,9 +24,10 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-dependencies = ["django"]
+dependencies = ["django>=5.2"]
 description = "{{ cookiecutter.project_description }}"
-license = { "file" = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 name = "{{ cookiecutter.__project_slug }}"
 readme = "README.rst"
 requires-python = ">=3.10"
@@ -37,21 +37,65 @@ version = "0.1.0"
 Homepage = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.__project_slug }}"
 Repository = "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.__project_slug }}"
 
+[dependency-groups]
+dev = ["coverage[toml]", "prek", "pytest", "pytest-django", "ty"]
+
 [tool.coverage.run]
 branch = true
-source = ["."]
+source = ["{{ cookiecutter.__package_name }}"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/tests", "requirements.txt", "runtests.py"]
+exclude = ["/tests"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["{{ cookiecutter.__package_name }}"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py310"
 
 [tool.ruff.lint]
-select = ["DJ", "E", "F", "I", "UP", "W"]
+select = [
+    "A",
+    "ANN",
+    "B",
+    "BLE",
+    "C4",
+    "DJ",
+    "DTZ",
+    "E",
+    "EM",
+    "ERA",
+    "F",
+    "FLY",
+    "FURB",
+    "G",
+    "I",
+    "ISC",
+    "LOG",
+    "N",
+    "PERF",
+    "PIE",
+    "PL",
+    "PT",
+    "PTH",
+    "RET",
+    "RUF",
+    "S",
+    "SIM",
+    "T20",
+    "TC",
+    "TRY",
+    "UP",
+    "W",
+]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S107"]
 
 [tool.ruff.lint.isort]
 force-single-line = true
