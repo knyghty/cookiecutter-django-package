@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 authors = [
-    { "name" = "{{ cookiecutter.author }}", "email" = "{{ cookiecutter.email }}" },
+    { "name" = "{{ cookiecutter.author | replace('\\', '\\\\') | replace('\u0022', '\\\u0022') }}", "email" = "{{ cookiecutter.email }}" },
 ]
 classifiers = [
     "Development Status :: 1 - Planning",
@@ -25,7 +25,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = ["django>=5.2"]
-description = "{{ cookiecutter.project_description }}"
+description = "{{ cookiecutter.project_description | replace('\\', '\\\\') | replace('\u0022', '\\\u0022') }}"
 license = "MIT"
 license-files = ["LICENSE"]
 name = "{{ cookiecutter.__project_slug }}"
