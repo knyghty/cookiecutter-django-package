@@ -33,7 +33,7 @@ jobs:
         id: changes
         run: |
           if [ -n "$(git status --porcelain)" ] &&
-            ! git diff --name-only | grep -qv '\.pre-commit-config\.yaml$'; then
+            ! git status --porcelain | grep -qv '^ M .*\.pre-commit-config\.yaml"\?$'; then
             echo "config-only=true" >> "$GITHUB_OUTPUT"
           else
             echo "config-only=false" >> "$GITHUB_OUTPUT"
