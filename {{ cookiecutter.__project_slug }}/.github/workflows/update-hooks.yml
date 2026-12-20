@@ -28,7 +28,7 @@ jobs:
       - name: Check which files changed
         id: changes
         run: |
-          if [ -n "$(git status --porcelain)" ] && [ "$(git diff --name-only)" = ".pre-commit-config.yaml" ]; then
+          if [ "$(git status --porcelain)" = " M .pre-commit-config.yaml" ]; then
             echo "config-only=true" >> "$GITHUB_OUTPUT"
           else
             echo "config-only=false" >> "$GITHUB_OUTPUT"
