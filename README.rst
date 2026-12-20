@@ -25,7 +25,7 @@ This template has an opinionated setup. It includes the following:
 * A GitHub actions workflow that:
   * Runs prek and ty.
   * Runs the tests with pytest across supported Python and Django versions.
-  * Requires 100% coverage and uploads it to Codecov.
+  * Requires 100% coverage, combined across the test matrix.
   * Publishes to PyPI using Trusted Publisher Management.
 * Ruff for linting and formatting, run with prek.
 * A weekly workflow that updates hook versions with auto-merging pull requests.
