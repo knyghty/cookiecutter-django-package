@@ -5,6 +5,19 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
+        patterns: ["*"]
+  - package-ecosystem: "pre-commit"
+    directories:
+      - "/"
+      - "/{{ cookiecutter.__project_slug }}"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit:
         patterns: ["*"]
