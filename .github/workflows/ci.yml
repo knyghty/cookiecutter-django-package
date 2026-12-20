@@ -55,9 +55,14 @@ jobs:
         run: uv run --no-sync ty check
       - name: Run the generated project's tests
         working-directory: /tmp/bake/django-foo
+        env:
+          COVERAGE_FILE: .coverage.bake
+        run: uv run --no-sync python -m coverage run -m pytest
+      - name: Check the generated project's coverage
+        working-directory: /tmp/bake/django-foo
         run: |
-          uv run --no-sync python -m coverage run -m pytest
-          uv run --no-sync python -m coverage report --fail-under=100
+          uv run --no-sync python -m coverage combine
+          uv run --no-sync python -m coverage report --show-missing --fail-under=100
       - name: Build the generated project
         working-directory: /tmp/bake/django-foo
         run: uv build
