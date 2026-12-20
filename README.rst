@@ -28,8 +28,12 @@ This template has an opinionated setup. It includes the following:
   * Requires 100% coverage, combined across the test matrix.
   * Publishes to PyPI using Trusted Publisher Management.
 * Ruff for linting and formatting, run with prek.
-* A weekly workflow that updates hook versions with auto-merging pull requests.
-* Dependabot configuration for GitHub Actions and uv, with auto-merge.
+* Dependabot configuration for GitHub Actions, uv and hooks, with auto-merge.
+  Allow auto-merge and require the ``lint`` and ``checks`` status checks on the
+  default branch, or nothing merges.
+* A workflow that pushes the fixes updated hooks make to their pull request.
+  Add ``AUTOMATION_TOKEN`` as a Dependabot secret with contents write, or approve
+  the CI run on each fix commit yourself.
 * Actions pinned by commit SHA.
 * A working test setup.
 * An empty Django app.
