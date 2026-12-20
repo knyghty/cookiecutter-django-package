@@ -45,7 +45,7 @@ branch = true
 source = ["{{ cookiecutter.__package_name }}"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["/tests"]
+only-include = ["{{ cookiecutter.__package_name }}"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["{{ cookiecutter.__package_name }}"]
