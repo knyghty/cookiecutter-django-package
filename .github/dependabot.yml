@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: "github-actions"
     directories:
       - "/"
-      - "/{{ cookiecutter.__project_slug }}"
+      - "/{{ cookiecutter.__project_slug }}/.github/workflows"
     schedule:
       interval: "daily"
     cooldown:
