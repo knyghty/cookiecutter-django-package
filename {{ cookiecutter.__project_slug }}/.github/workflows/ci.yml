@@ -1,4 +1,4 @@
-{% raw %}name: CI
+name: CI
 on:
   workflow_dispatch:
   pull_request:
@@ -136,8 +136,8 @@ jobs:
     needs: [build]
     environment:
       name: pypi
-      url: https://pypi.org/p/{% endraw %}{{ cookiecutter.__project_slug }}
-{% raw %}    permissions:
+      url: https://pypi.org/p/${{ github.event.repository.name }}
+    permissions:
       id-token: write
     steps:
       - name: Download package
@@ -147,4 +147,3 @@ jobs:
           path: dist/
       - name: Publish package
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
-{%- endraw %}

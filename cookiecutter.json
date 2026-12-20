@@ -7,5 +7,6 @@
     "project_description": "A Django package that ...",
     "author": "Tom Carrick",
     "email": "tom@carrick.eu",
-    "github_username": "knyghty"
+    "github_username": "knyghty",
+    "_copy_without_render": [".github/workflows/*"]
 }
