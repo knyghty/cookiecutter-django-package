@@ -23,8 +23,8 @@ jobs:
           install-only: true
       - name: Update hook versions
         run: |
-          prek auto-update
-          prek auto-update -c "{{ cookiecutter.__project_slug }}/.pre-commit-config.yaml"
+          prek update
+          prek update -c "{{ cookiecutter.__project_slug }}/.pre-commit-config.yaml"
       - name: Run hooks
         run: |
           prek run --all-files -c .pre-commit-config.yaml ||
