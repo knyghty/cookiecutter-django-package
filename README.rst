@@ -11,29 +11,32 @@ without making any assumptions about what you're building.
 Usage
 =====
 
-1. `Install Cookiecutter`_.
+1. `Install Cookiecutter`_ and `uv`_.
 2. Run ``cookiecutter gh:knyghty/cookiecutter-django-package``.
+
+A post-generation hook runs ``uv lock``, so the project starts with a lockfile.
 
 What this does
 ==============
 
 This template has an opinionated setup. It includes the following:
 
-* ``pyproject.toml`` for configuration.
+* ``pyproject.toml`` for configuration, with a uv ``dev`` dependency group.
 * A GitHub actions workflow that:
-  * Runs the test across supported Python and Django versions.
+  * Runs prek and ty.
+  * Runs the tests with pytest across supported Python and Django versions.
+  * Requires 100% coverage and uploads it to Codecov.
   * Publishes to PyPI using Trusted Publisher Management.
 * Ruff for linting and formatting, run with prek.
+* A weekly workflow that updates hook versions with auto-merging pull requests.
+* Dependabot configuration for GitHub Actions and uv, with auto-merge.
+* Actions pinned by commit SHA.
 * A working test setup.
 * An empty Django app.
-* dependabot configuration for updating GitHub Actions.
 
 What this doesn't do
 ====================
 
-* Linting runs in GitHub Actions with prek, and a weekly workflow updates hook
-  versions with auto-merging pull requests.
-* The linting configuration is quite minimal, you may want to add more `Ruff rules`_.
 * There's no documentation. Most projects can get away with a README until they grow.
 * However, I'd welcome a PR adding optional Sphinx / readthedocs support.
 * There's no changelog or version management support. I just change the version in
@@ -52,4 +55,4 @@ any of these things, it can be removed, and it should also be removed from
 ``INSTALLED_APPS`` in ``tests/settings.py``.
 
 .. _Install Cookiecutter: https://cookiecutter.readthedocs.io/en/stable/installation.html
-.. _Ruff rules: https://docs.astral.sh/ruff/rules/
+.. _uv: https://docs.astral.sh/uv/getting-started/installation/

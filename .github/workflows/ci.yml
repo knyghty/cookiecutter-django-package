@@ -5,21 +5,21 @@ on:
   push:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
-env:
-  UV_SYSTEM_PYTHON: 1
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Run prek
-        uses: j178/prek-action@v3.1.2
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
           # Constrain prek to the repo's own config: workspace discovery would
           # otherwise run the template's config against unrendered jinja files.
@@ -29,29 +29,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
       - name: Check out code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+      # Run the same commands as the generated project's CI.
       - name: Bake the template
         run: uvx cookiecutter . --no-input --output-dir /tmp/bake
+      - name: Install the generated project
+        working-directory: /tmp/bake/django-foo
+        run: uv sync --frozen
       - name: Run the generated project's hooks
         working-directory: /tmp/bake/django-foo
         run: |
           git init --quiet
           git add --all
-          uvx prek run --all-files
+          uv run --no-sync prek run --all-files
+      - name: Check the generated project's types
+        working-directory: /tmp/bake/django-foo
+        run: uv run --no-sync ty check
       - name: Run the generated project's tests
         working-directory: /tmp/bake/django-foo
         run: |
-          uv pip install -e .
-          uv pip install -r requirements.txt
-          python -m coverage run runtests.py
+          uv run --no-sync python -m coverage run -m pytest
+          uv run --no-sync python -m coverage report --fail-under=100
+      - name: Build the generated project
+        working-directory: /tmp/bake/django-foo
+        run: uv build
 
   checks:
     if: always()
