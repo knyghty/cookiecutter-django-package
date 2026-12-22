@@ -42,7 +42,7 @@ jobs:
         run: uvx cookiecutter . --no-input --output-dir /tmp/bake
       - name: Install the generated project
         working-directory: /tmp/bake/django-foo
-        run: uv sync --frozen
+        run: uv sync
       - name: Run the generated project's hooks
         working-directory: /tmp/bake/django-foo
         run: |
