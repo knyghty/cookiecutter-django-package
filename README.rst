@@ -14,8 +14,6 @@ Usage
 1. `Install Cookiecutter`_ and `uv`_.
 2. Run ``cookiecutter gh:knyghty/cookiecutter-django-package``.
 
-A post-generation hook runs ``uv lock``, so the project starts with a lockfile.
-
 What this does
 ==============
 
