@@ -89,7 +89,7 @@ jobs:
 
   checks:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     needs: [lint, test, coverage]
     steps:
       - name: Check all jobs passed
