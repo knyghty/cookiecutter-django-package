@@ -35,7 +35,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     needs: [build]
     environment:
       name: pypi
