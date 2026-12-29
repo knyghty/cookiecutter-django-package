@@ -42,13 +42,13 @@ jobs:
         run: uvx cookiecutter . --no-input --output-dir /tmp/bake
       - name: Install the generated project
         working-directory: /tmp/bake/django-foo
-        run: uv sync
-      - name: Run the generated project's hooks
-        working-directory: /tmp/bake/django-foo
         run: |
           git init --quiet
           git add --all
-          uv run --no-sync prek run --all-files
+          uv sync
+      - name: Run the generated project's hooks
+        working-directory: /tmp/bake/django-foo
+        run: uv run --no-sync prek run --all-files
       - name: Check the generated project's types
         working-directory: /tmp/bake/django-foo
         run: uv run --no-sync ty check
