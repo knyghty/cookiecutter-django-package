@@ -13,6 +13,7 @@ Usage
 
 1. `Install Cookiecutter`_ and `uv`_.
 2. Run ``cookiecutter gh:knyghty/cookiecutter-django-package``.
+3. Run ``git init`` in the new project before ``uv sync``, as the version comes from git.
 
 What this does
 ==============
@@ -37,9 +38,8 @@ What this doesn't do
 
 * There's no documentation. Most projects can get away with a README until they grow.
 * However, I'd welcome a PR adding optional Sphinx / readthedocs support.
-* There's no changelog or version management support. I just change the version in
-  ``pyproject.toml`` and commit it and make a GitHub release using their generated
-  release notes, which is good enough for me.
+* There's no changelog support. The version comes from the git tag, so I just make a
+  GitHub release using their generated release notes, which is good enough for me.
 * There isn't (yet) much configuration, if for example you want to use a different
   license or test on multiple databases. While this is a minimalist template I made
   for my own projects, I would welcome PRs for more (useful) configuration options.
